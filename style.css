@@ -1,0 +1,81 @@
+* {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+body {
+  display: grid; /*if get this the aside go to the up*/
+  grid-template-areas:
+    "aside header"
+    "aside main"
+    "footer footer"; /* she not appear the aside header and footer */
+  grid-template-columns: 220px 1fr; /* aside width */
+  grid-template-rows: 65px 1fr 50px; /* header, main, footer height */
+  min-height: 100vh;
+  height: 100vh;
+}
+aside {
+  grid-area: aside;
+  grid-row: 1 / 4;    /* span from row 1 to 3 (header, main, footer) */
+  background: cyan;
+  color: black;
+  padding: 10px;
+}
+header {
+  grid-area: header;
+  background: red;
+  color: black;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+}
+main {
+  grid-area: main;
+  background: white;
+  color: Pink;
+  padding: 10px;
+  position: relative;
+  display: flex;     /* center sang mga boxes */
+  justify-content: center;
+  align-items: center;
+}
+
+.boxes {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  align-items: center;
+}
+.box1, .box2 {
+  width: 300px;
+  height: 300px;
+  color: white;
+  font-size: 18px;
+  padding: 5px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center; /* para ang text sa sulod sang box */
+}
+.box1 { background: rgb(33, 33, 146); }
+.box2 { background: rgb(223, 119, 192); }
+
+.main-text {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  color: black;
+}
+
+ footer {
+  grid-area: footer;
+background: green;
+color: black;
+padding: 5px;
+display: flex;
+align-items: center;
+margin-left: 220px; /* same as aside width */
+}
